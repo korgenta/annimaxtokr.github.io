@@ -1,4 +1,4 @@
-# Aniimax r17-3 · Web edition
+# Aniimax r17-3-test · Web edition
 
 [웹페이지 주소](https://korgenta.github.io/annimaxtokr.github.io/)
 
@@ -21,6 +21,10 @@ RV 20의 고속 딸기 27칸·스타폴 해먹 2개·냉방기 1개를 유지하
 r17-3의 특정 레시피 최대 생산 계산은 홈코인·직접 판매 순수익 우선순위만 자동으로 제외하고, 나머지 우선순위는 순서대로 유지합니다.
 일반 계산·비교 기준·화면의 선택과 저장 설정은 원래 우선순위를 유지합니다. 최대 생산 결과에는 자동 제외 안내와 수익 증감률이 표시됩니다.
 병행 생산에서도 광산 한 개는 레시피 한 개를 유지합니다. 여러 광산은 서로 다른 레시피를 생산할 수 있습니다.
+
+r17-3-test에서는 형광등·냉방기·열에너지 화로에 배정하는 애니모의 합을 제한할 수 있습니다.
+제한은 기본으로 꺼져 있으며 처음 켜면 3마리입니다. 겹친 기구도 각각 한 마리로 계산하고, 제한을 켜면 작물의 지정 기후를 지킵니다.
+우선순위 탐색과 결과 안내를 개선하며, 시간 안에 찾은 계획과 최적성이 입증된 결과를 구분합니다.
 
 All calculations run in the browser using WebAssembly. No backend or analytics is used.
 MathJax and HiGHS are bundled locally. The data editor and local catalog overrides are excluded.
@@ -48,7 +52,7 @@ python -m unittest discover -s tests -p test_build.py
 
 ## 배포 구조
 
-`data/game-data.json`이 유일한 배포 데이터 원본입니다. `site.zip`에는 검증된 r17-3 실행 파일과 자체 포함 라이브러리만 들어 있으며, 데이터 파일과 편집기는 없습니다. `site.sha256`은 실행 파일 ZIP의 무결성을 확인합니다. 실행 코드를 변경할 때만 ZIP과 해시를 함께 갱신합니다.
+`data/game-data.json`이 유일한 배포 데이터 원본입니다. `site.zip`에는 검증된 r17-3-test 실행 파일과 자체 포함 라이브러리만 들어 있으며, 데이터 파일과 편집기는 없습니다. `site.sha256`은 실행 파일 ZIP의 무결성을 확인합니다. 실행 코드를 변경할 때만 ZIP과 해시를 함께 갱신합니다.
 
 GitHub Pages의 Source는 **GitHub Actions**로 유지합니다. 워크플로는 `scripts/build_site.py`로 `_site`를 만들고 테스트를 통과한 `_site`만 게시합니다. 빌드 스크립트·테스트·원본 ZIP은 사이트에 포함되지 않습니다.
 
