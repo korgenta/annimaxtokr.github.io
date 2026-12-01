@@ -25,6 +25,8 @@ r17-3의 특정 레시피 최대 생산 계산은 홈코인·직접 판매 순�
 r17-3-test에서는 형광등·냉방기·열에너지 화로에 배정하는 애니모의 합을 제한할 수 있습니다.
 제한은 기본으로 꺼져 있으며 처음 켜면 3마리입니다. 겹친 기구도 각각 한 마리로 계산하고, 제한을 켜면 작물의 지정 기후를 지킵니다.
 우선순위 탐색과 결과 안내를 개선하며, 시간 안에 찾은 계획과 최적성이 입증된 결과를 구분합니다.
+우선순위 계산 뒤 목표 레시피로 전환할 때 이전 탐색 상태와 초기 해를 넘기지 않도록 수정했습니다.
+시설별 애니모 배정이 있는 RV 21의 수수 발효주 최대 생산에서 0개를 잘못 반환하던 문제를 해결하며, 실제 시간 초과와 생산 계획 미확인을 구분합니다.
 
 All calculations run in the browser using WebAssembly. No backend or analytics is used.
 MathJax and HiGHS are bundled locally. The data editor and local catalog overrides are excluded.
